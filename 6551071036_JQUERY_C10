@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Simple Calculator (jQuery)</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        display: flex;
+        justify-content: center;
+      }
+      .calculator {
+        border: 2px solid #555;
+        padding: 20px;
+        border-radius: 10px;
+        background: #f5f5f5;
+        width: 250px;
+      }
+      #display {
+        width: 100%;
+        height: 40px;
+        text-align: right;
+        font-size: 18px;
+        margin-bottom: 10px;
+        padding: 5px;
+      }
+      .btn {
+        width: 50px;
+        height: 40px;
+        margin: 5px;
+        font-size: 18px;
+        cursor: pointer;
+      }
+      .row {
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <input type="text" id="display" readonly />
+
+      <div class="row">
+        <button class="btn">7</button>
+        <button class="btn">8</button>
+        <button class="btn">9</button>
+        <button class="btn">+</button>
+      </div>
+      <div class="row">
+        <button class="btn">4</button>
+        <button class="btn">5</button>
+        <button class="btn">6</button>
+        <button class="btn">-</button>
+      </div>
+      <div class="row">
+        <button class="btn">1</button>
+        <button class="btn">2</button>
+        <button class="btn">3</button>
+        <button class="btn">*</button>
+      </div>
+      <div class="row">
+        <button class="btn">0</button>
+        <button class="btn">.</button>
+        <button class="btn">/</button>
+        <button class="btn" id="clear">C</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="equal" style="width: 220px">=</button>
+      </div>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        $(".btn")
+          .not("#equal, #clear")
+          .click(function () {
+            let value = $(this).text();
+            $("#display").val($("#display").val() + value);
+          });
+
+        $("#clear").click(function () {
+          $("#display").val("");
+        });
+
+        $(document).on("keydown", function (e) {
+          let key = e.key;
+          if (/[\d+\-*/.]/.test(key)) {
+            $("#display").val($("#display").val() + key);
+          } else if (key === "Enter") {
+            $("#equal").click();
+          } else if (key === "Backspace") {
+            $("#display").val($("#display").val().slice(0, -1));
+          }
+        });
+
+        $("#equal").click(function () {
+          let expression = $("#display").val().trim();
+          let regex =
+            /^\s*(-?\d+(\.\d+)?)\s*([\+\-\*\/])\s*(-?\d+(\.\d+)?)\s*$/;
+          if (regex.test(expression)) {
+            let result = eval(expression);
+            $("#display").val(result);
+          } else {
+            alert(
+              "Biểu thức không hợp lệ! Vui lòng nhập dạng: số toán_tử số (VD: 5+3)"
+            );
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style type="text/css">
+        body {margin: 30px;}
+</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <form>
+        <select id="colorSelect">
+            <option>Red</option>
+            <option>Green</option>
+            <option>White</option>
+            <option>Black</option>
+        </select>
+    <input type="button" onclick="removecolor()" value="Select and Remove">
+    <input type="button" id="jqremove" value="Select and Remove (jQuery)">
+</form>
+<script>
+    function removecolor(){
+        var select=document.getElementById("colorSelect");
+        var selectedIndex=select.selectedIndex;
+
+    if(selectedIndex !== -1){
+        select.remove(selectedIndex);
+    }
+}
+</script>
+<script>
+    $(document).ready(function(){
+        $("#jqremove").click(function(){
+            $("#colorSelect option:selected").remove();
+        });
+    });
+</script>
+</body>
+</html>

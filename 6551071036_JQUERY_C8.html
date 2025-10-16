@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Máy tính jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        input[type="text"] {
+            width: 60px;
+            text-align: center;
+        }
+        button {
+            width: 40px;
+            height: 30px;
+            margin: 0 2px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <input type="text" id="num1" value="12">
+    <button class="op" data-op="+">+</button>
+    <button class="op" data-op="-">-</button>
+    <button class="op" data-op="*">×</button>
+    <button class="op" data-op="/">÷</button>
+    <button class="op" data-op="^">^</button>
+    <input type="text" id="num2" value="14">
+    =
+    <input type="text" id="result" readonly>
+
+    <script>
+    $(document).ready(function(){
+        $('.op').click(function(){
+            let n1 = parseFloat($('#num1').val());
+            let n2 = parseFloat($('#num2').val());
+            let op = $(this).data('op');
+            let res;
+
+            switch(op){
+                case '+': res = n1 + n2; break;
+                case '-': res = n1 - n2; break;
+                case '*': res = n1 * n2; break;
+                case '/': res = n2 !== 0 ? n1 / n2 : 'NaN'; break;
+                case '^': res = Math.pow(n1, n2); break;
+            }
+
+            $('#result').val(res);
+        });
+    });
+    </script>
+
+</body>
+</html>

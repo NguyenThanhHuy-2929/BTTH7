@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Form Validation Exercise (jQuery)</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+      }
+      label {
+        display: inline-block;
+        width: 200px;
+        margin-top: 10px;
+      }
+      input[type="text"],
+      input[type="email"] {
+        width: 220px;
+        padding: 5px;
+      }
+      input[type="button"] {
+        margin-top: 15px;
+        padding: 6px 15px;
+        font-weight: bold;
+      }
+      .error {
+        color: red;
+        margin-left: 10px;
+        font-size: 0.9em;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Personal Information</h2>
+
+    <form id="infoForm" autocomplete="off">
+      <label>Enter name*:</label>
+      <input type="text" id="name" /><span class="error"></span><br />
+
+      <label>Sex*:</label>
+      <input type="radio" name="sex" value="Male" />Male
+      <input type="radio" name="sex" value="Female" />Female
+      <span class="error"></span><br />
+
+      <label>Enter email address*:</label>
+      <input type="text" id="email" /><span class="error"></span><br />
+
+      <label>Enter birthday (MM/DD/YYYY)*:</label>
+      <input type="text" id="birthday" placeholder="MM/DD/YYYY" /><span
+        class="error"
+      ></span
+      ><br />
+
+      <label>Enter street address (line 1)*:</label>
+      <input type="text" id="address1" /><span class="error"></span><br />
+
+      <label>Enter city*:</label>
+      <input type="text" id="city" /><span class="error"></span><br />
+
+      <label>Enter 5-digit ZIP code*:</label>
+      <input type="text" id="zip" /><span class="error"></span><br />
+
+      <input type="button" id="finishBtn" value="Finish" />
+      <input type="button" id="clearBtn" value="Clear" />
+    </form>
+
+    <script>
+      $(document).ready(function () {
+        $("#clearBtn").click(function () {
+          $("#infoForm")[0].reset();
+          $(".error").text("");
+        });
+
+        $("#finishBtn").click(function () {
+          $(".error").text("");
+          let valid = true;
+
+          let name = $("#name").val().trim();
+          let sex = $("input[name='sex']:checked").val();
+          let email = $("#email").val().trim();
+          let birthday = $("#birthday").val().trim();
+          let address1 = $("#address1").val().trim();
+          let city = $("#city").val().trim();
+          let zip = $("#zip").val().trim();
+
+          if (name === "") {
+            $("#name").next(".error").text("Không được để trống!");
+            valid = false;
+          }
+          if (!sex) {
+            $("input[name='sex']")
+              .last()
+              .next(".error")
+              .text("Phải chọn giới tính!");
+            valid = false;
+          }
+          if (email === "") {
+            $("#email").next(".error").text("Không được để trống!");
+            valid = false;
+          }
+          if (birthday === "") {
+            $("#birthday").next(".error").text("Không được để trống!");
+            valid = false;
+          }
+          if (address1 === "") {
+            $("#address1").next(".error").text("Không được để trống!");
+            valid = false;
+          }
+          if (city === "") {
+            $("#city").next(".error").text("Không được để trống!");
+            valid = false;
+          }
+          if (zip === "") {
+            $("#zip").next(".error").text("Không được để trống!");
+            valid = false;
+          }
+
+          if (!valid) return;
+
+          let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailPattern.test(email)) {
+            $("#email").next(".error").text("Email không hợp lệ!");
+            valid = false;
+          }
+
+          let datePattern =
+            /^(0[1-9]|1[0-2])[\/\-](0[1-9]|[12]\d|3[01])[\/\-](\d{4})$/;
+          if (!datePattern.test(birthday)) {
+            $("#birthday").next(".error").text("Ngày sinh không hợp lệ!");
+            valid = false;
+          } else {
+            let parts = birthday.includes("/")
+              ? birthday.split("/")
+              : birthday.split("-");
+            let month = parseInt(parts[0]);
+            let day = parseInt(parts[1]);
+            let year = parseInt(parts[2]);
+            let currentYear = new Date().getFullYear();
+            if (year > currentYear || year < 1900) {
+              $("#birthday").next(".error").text("Năm sinh không hợp lệ!");
+              valid = false;
+            }
+          }
+
+          if (!/^\d{5}$/.test(zip)) {
+            $("#zip").next(".error").text("Zip code phải có 5 số!");
+            valid = false;
+          }
+
+          if (valid) {
+            alert("Dữ liệu hợp lệ! Gửi thành công!");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
